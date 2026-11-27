@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رزه — یه بوس برای تو</title>
+<meta name="description" content="صحنه‌ای رمانتیک با رزه: موهای بنفش کوتاه، چشم‌های سبز، چوکر و یه بوس پروازی با قلب و جرقه.">
+<meta name="theme-color" content="#14071f">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 31'%3E%3Cpath d='M16 29.6S1.3 20.2 1.3 10.8C1.3 5.7 5.3 1.6 10.2 1.6c3.2 0 5.4 1.8 6.1 3.5.7-1.7 2.9-3.5 6.1-3.5 4.9 0 8.9 4.1 8.9 9.2 0 9.4-14.7 18.8-14.7 18.8z' fill='%23ff4d84'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg" id="bg" aria-hidden="true">
+  <div class="grad"></div>
+  <div class="ray ray-1"></div>
+  <div class="ray ray-2"></div>
+  <div class="ray ray-3"></div>
+  <div class="bokeh b1"></div>
+  <div class="bokeh b2"></div>
+  <div class="bokeh b3"></div>
+</div>
+
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+
+<main class="stage">
+  <div class="reze-glow" aria-hidden="true"></div>
+
+  <div class="reze-wrap">
+    <div class="reze-sway">
+      <svg class="reze" viewBox="0 0 360 520" xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-label="رزه؛ شخصیت انیمه با موهای بنفش کوتاه، چشم‌های سبز و چوکر، در حال فرستادن بوس">
+        <defs>
+          <linearGradient id="hairFrontG" x1="0" y1="0" x2="0.35" y2="1">
+            <stop offset="0" stop-color="#c684f7"/>
+            <stop offset="0.45" stop-color="#8f45dd"/>
+            <stop offset="1" stop-color="#4b1a7d"/>
+          </linearGradient>
+          <linearGradient id="hairBackG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7a34bb"/>
+            <stop offset="1" stop-color="#2b0e49"/>
+          </linearGradient>
+          <linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffeade"/>
+            <stop offset="0.55" stop-color="#ffd8c5"/>
+            <stop offset="1" stop-color="#f2b7a2"/>
+          </linearGradient>
+          <radialGradient id="irisG" cx="0.5" cy="0.32" r="0.72">
+            <stop offset="0" stop-color="#c3ffd8"/>
+            <stop offset="0.42" stop-color="#3fdd83"/>
+            <stop offset="1" stop-color="#0a5530"/>
+          </radialGradient>
+          <linearGradient id="coatG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2e2344"/>
+            <stop offset="1" stop-color="#100a1b"/>
+          </linearGradient>
+          <linearGradient id="shirtG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fbf6ee"/>
+            <stop offset="1" stop-color="#d9cfe2"/>
+          </linearGradient>
+          <filter id="softBlur" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="5"/>
+          </filter>
+        </defs>
+
+        <g class="reze-inner">
+
+          <!-- موها: لایهٔ پشتی (باب کوتاه با نوک‌های برگشته) -->
+          <path class="hair-back" fill="url(#hairBackG)"
+                d="M180 38 C118 38 84 84 84 150 C84 190 76 228 66 256 C62 270 76 280 90 270 C104 258 112 232 114 206 C116 166 138 142 180 142 C222 142 244 166 246 206 C248 232 256 258 270 270 C284 280 298 270 294 256 C284 228 276 190 276 150 C276 84 242 38 180 38 Z"/>
+
+          <!-- بدن: کت تیره + یقهٔ پیراهن -->
+          <g class="body">
+            <path class="coat" fill="url(#coatG)"
+                  d="M180 300 C138 300 104 312 78 330 C52 348 40 380 34 420 L22 520 L338 520 L326 420 C320 380 308 348 282 330 C256 312 222 300 180 300 Z"/>
+            <path class="shirt" fill="url(#shirtG)"
+                  d="M180 302 C166 302 152 304 140 308 L180 402 L220 308 C208 304 194 302 180 302 Z"/>
+            <path class="lapel-l" fill="#3b2c58"
+                  d="M140 308 L180 402 L127 332 C127 320 132 312 140 308 Z"/>
+            <path class="lapel-r" fill="#3b2c58"
+                  d="M220 308 L180 402 L233 332 C233 320 228 312 220 308 Z"/>
+            <path class="coat-line" fill="none" stroke="#584379" stroke-width="2" stroke-linecap="round" opacity="0.55"
+                  d="M62 352 C86 330 112 318 138 310"/>
+            <path class="coat-line" fill="none" stroke="#584379" stroke-width="2" stroke-linecap="round" opacity="0.35"
+                  d="M298 352 C274 330 248 318 222 310"/>
+          </g>
+
+          <!-- گردن -->
+          <path class="neck" fill="url(#skinG)"
+                d="M160 258 L160 300 C160 314 200 314 200 300 L200 258 Z"/>
+          <path class="neck-shadow" fill="#e6a58f" opacity="0.6"
+                d="M160 258 L160 286 C172 300 188 300 200 286 L200 258 Z"/>
+
+          <!-- صورت -->
+          <g class="head">
+            <path class="face" fill="url(#skinG)"
+                  d="M180 78 C132 78 106 116 106 164 C106 198 116 226 134 248 C150 268 167 284 180 284 C193 284 210 268 226 248 C244 226 254 198 254 164 C254 116 228 78 180 78 Z"/>
+
+            <ellipse class="ear" cx="107" cy="182" rx="9" ry="12" fill="#f7c3b0"/>
+            <ellipse class="ear" cx="253" cy="182" rx="9" ry="12" fill="#f7c3b0"/>
+
+            <ellipse class="blush" cx="130" cy="214" rx="17" ry="9" fill="#ff7f9e" opacity="0.4" filter="url(#softBlur)"/>
+            <ellipse class="blush" cx="230" cy="214" rx="17" ry="9" fill="#ff7f9e" opacity="0.4" filter="url(#softBlur)"/>
+
+            <!-- چشم چپ -->
+            <g class="eye" transform="translate(142 186)">
+              <g class="eye-open">
+                <path class="sclera" fill="#fdf8fb"
+                      d="M-25 0 C-25 -16 -14 -25 0 -25 C15 -25 25 -14 25 0 C25 13 14 20 0 20 C-14 20 -25 13 -25 0 Z"/>
+                <ellipse class="iris" cx="0" cy="-1" rx="13.5" ry="16.5" fill="url(#irisG)"/>
+                <ellipse class="pupil" cx="0" cy="-1" rx="5.5" ry="8.5" fill="#05170e"/>
+                <circle class="hi1" cx="-5.5" cy="-9" r="5" fill="#ffffff" opacity="0.95"/>
+                <circle class="hi2" cx="6" cy="6" r="2.6" fill="#ffffff" opacity="0.7"/>
+                <path class="lash" fill="none" stroke="#2a1236" stroke-width="6.5" stroke-linecap="round"
+                      d="M-25 -1 C-23 -18 -12 -27 1 -27 C16 -27 25 -15 25 -2"/>
+                <path class="lash-tip" fill="none" stroke="#2a1236" stroke-width="5" stroke-linecap="round"
+                      d="M24 -5 L32 -14"/>
+              </g>
+              <g class="eye-closed" fill="none" stroke="#2a1236" stroke-linecap="round">
+                <path stroke-width="6" d="M-24 -2 C-14 10 12 10 24 -2"/>
+                <path stroke-width="4.5" d="M24 -4 L31 -11"/>
+              </g>
+              <path class="brow" fill="none" stroke="#5d2f96" stroke-width="5" stroke-linecap="round"
+                    d="M-21 -34 C-12 -42 9 -43 20 -35"/>
+            </g>
+
+            <!-- چشم راست -->
+            <g class="eye" transform="translate(218 186)">
+              <g class="eye-open">
+                <path class="sclera" fill="#fdf8fb"
+                      d="M-25 0 C-25 -16 -14 -25 0 -25 C15 -25 25 -14 25 0 C25 13 14 20 0 20 C-14 20 -25 13 -25 0 Z"/>
+                <ellipse class="iris" cx="0" cy="-1" rx="13.5" ry="16.5" fill="url(#irisG)"/>
+                <ellipse class="pupil" cx="0" cy="-1" rx="5.5" ry="8.5" fill="#05170e"/>
+                <circle class="hi1" cx="-5.5" cy="-9" r="5" fill="#ffffff" opacity="0.95"/>
+                <circle class="hi2" cx="6" cy="6" r="2.6" fill="#ffffff" opacity="0.7"/>
+                <path class="lash" fill="none" stroke="#2a1236" stroke-width="6.5" stroke-linecap="round"
+                      d="M-25 -1 C-23 -18 -12 -27 1 -27 C16 -27 25 -15 25 -2"/>
+                <path class="lash-tip" fill="none" stroke="#2a1236" stroke-width="5" stroke-linecap="round"
+                      d="M24 -5 L32 -14"/>
+              </g>
+              <g class="eye-closed" fill="none" stroke="#2a1236" stroke-linecap="round">
+                <path stroke-width="6" d="M-24 -2 C-14 10 12 10 24 -2"/>
+                <path stroke-width="4.5" d="M24 -4 L31 -11"/>
+              </g>
+              <path class="brow" fill="none" stroke="#5d2f96" stroke-width="5" stroke-linecap="round"
+                    d="M-21 -34 C-12 -42 9 -43 20 -35"/>
+            </g>
+
+            <!-- بینی -->
+            <path class="nose" fill="none" stroke="#e0957f" stroke-width="3" stroke-linecap="round" opacity="0.85"
+                  d="M180 210 C176 219 180 223 186 220"/>
+
+            <!-- دهان: لبخند -->
+            <g class="mouth-smile">
+              <path fill="none" stroke="#c94a68" stroke-width="4" stroke-linecap="round"
+                    d="M167 236 C174 246 186 246 193 236"/>
+              <path fill="#e8738d" opacity="0.35"
+                    d="M170 238 C175 244 185 244 190 238 C185 242 175 242 170 238 Z"/>
+            </g>
+
+            <!-- دهان: حالت بوس -->
+            <g class="mouth-kiss">
+              <ellipse cx="180" cy="239" rx="8.5" ry="7.2" fill="#cf4664"/>
+              <ellipse cx="180" cy="237" rx="4.2" ry="3.2" fill="#8e2340" opacity="0.75"/>
+            </g>
+
+            <circle class="kiss-anchor" cx="180" cy="239" r="1" fill="none"/>
+          </g>
+
+          <!-- چوکر -->
+          <g class="choker">
+            <path fill="#1b1426" d="M159 290 Q180 299 201 290 L201 302 Q180 311 159 302 Z"/>
+            <path fill="none" stroke="#6b5a86" stroke-width="1.4" opacity="0.8" d="M160 295 Q180 304 200 295"/>
+            <path transform="translate(180 301) scale(0.42)" fill="#ff5f92"
+                  d="M0 12 C-10 4 -13 -2 -13 -6 C-13 -10 -9 -12 -6 -10 C-3 -8 -1 -5 0 -3 C1 -5 3 -8 6 -10 C9 -12 13 -10 13 -6 C13 -2 10 4 0 12 Z"/>
+          </g>
+
+          <!-- موها: لایهٔ جلویی (کله‌گربه‌ای/چتری) -->
+          <g class="hair-front">
+            <path class="bangs" fill="url(#hairFrontG)"
+                  d="M104 158 C100 100 132 60 180 60 C228 60 260 100 256 158 C249 128 236 106 221 98 C219 112 212 126 203 134 C206 116 204 102 198 92 C186 112 170 126 150 137 C156 118 154 102 148 92 C129 112 113 136 104 158 Z"/>
+            <path class="sheen" fill="none" stroke="#e7c2ff" stroke-width="7" stroke-linecap="round" opacity="0.35"
+                  filter="url(#softBlur)" d="M128 110 C142 88 158 76 184 72"/>
+            <path class="lock" fill="url(#hairFrontG)"
+                  d="M107 148 C97 176 95 208 101 238 C105 258 112 274 119 284 C113 256 113 226 117 200 C121 176 118 158 112 144 Z"/>
+            <path class="lock" fill="url(#hairFrontG)" transform="translate(360 0) scale(-1 1)"
+                  d="M107 148 C97 176 95 208 101 238 C105 258 112 274 119 284 C113 256 113 226 117 200 C121 176 118 158 112 144 Z"/>
+          </g>
+
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="caption">
+    <h1 class="name">رزه</h1>
+    <p class="sub">برات یه بوس فرستادم…</p>
+    <p class="sub2">قلبم پیش توئه</p>
+  </div>
+</main>
+
+<div class="fx" id="fx" aria-hidden="true"></div>
+
+<div class="hud">
+  <button id="replay" class="btn" type="button">دوباره بوس</button>
+  <button id="sound" class="btn ghost" type="button" aria-pressed="false">صدا: خاموش</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
